@@ -179,6 +179,15 @@ h3 {
   }
 }
 
+/* App Store / Google Play badges embedded in markdown prose. Docusaurus
+   hashes image asset paths, so match on the badge alt text instead. */
+.markdown img[alt='Download on the App Store'],
+.markdown img[alt='Get it on Google Play'] {
+  height: 30px;
+  width: auto;
+  vertical-align: middle;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
