@@ -73,6 +73,15 @@
   border-radius: 8px;
 }
 
+.btnIcon {
+  padding: 0.45rem;
+}
+
+.btnIconGlyph {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
 [data-theme='dark'] .btnPrimary,
 [data-theme='dark'] .btnPrimary:hover {
   color: #10131a;
@@ -255,6 +264,12 @@
   color: var(--tt-accent);
 }
 
+.indexIcon {
+  width: 0.9em;
+  height: 0.9em;
+  vertical-align: -0.14em;
+}
+
 /* ---------- Status tag ---------- */
 
 .status {
@@ -421,6 +436,26 @@
   color: var(--tt-ink);
 }
 
+.workIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--tt-line);
+  border-radius: 8px;
+  background: var(--tt-paper-2);
+  overflow: hidden;
+  flex: none;
+}
+
+.workIconWrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .workBlurb {
   font-size: 1.02rem;
   line-height: 1.65;
@@ -431,8 +466,14 @@
 .workLinks {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.6rem;
   margin-top: 1.15rem;
+}
+
+.workLinksTight {
+  margin-top: 0.7rem;
+  margin-bottom: 1.1rem;
 }
 
 .workGrid {
@@ -449,11 +490,18 @@
 
 .suiteAppRow {
   display: grid;
-  grid-template-columns: minmax(150px, 0.7fr) minmax(0, 1.6fr);
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 1.9fr);
   gap: 1.25rem;
   align-items: baseline;
   padding: 0.8rem 0;
   border-bottom: 1px solid var(--tt-line);
+}
+
+.suiteAppMain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
 }
 
 .suiteAppName {
@@ -468,10 +516,90 @@
   text-decoration: none;
 }
 
+.suiteAppIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 0.5rem;
+  border: 1px solid var(--tt-line);
+  border-radius: 6px;
+  background: var(--tt-paper-2);
+  overflow: hidden;
+  vertical-align: -0.28em;
+  flex: none;
+}
+
+.suiteAppIconWrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.suiteAppIconGlyph {
+  width: 14px;
+  height: 14px;
+  color: var(--tt-ink-2);
+}
+
 .suiteAppDesc {
   font-size: 0.93rem;
   line-height: 1.55;
   color: var(--tt-ink-2);
+}
+
+.storeBadge {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
+.storeBadges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  vertical-align: middle;
+}
+
+.suiteAppMain .storeBadges {
+  gap: 0.5rem;
+}
+
+.suiteAppLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.storeWebLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 0.55rem;
+  border: 1px solid var(--tt-line);
+  border-radius: 6px;
+  background: var(--tt-paper-2);
+  color: var(--tt-ink-2);
+  text-decoration: none;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.storeWebLink:hover {
+  color: var(--tt-accent);
+  border-color: var(--tt-accent);
+  text-decoration: none;
+}
+
+.storeWebIcon {
+  width: 15px;
+  height: 15px;
 }
 
 /* ---------- Experience ---------- */

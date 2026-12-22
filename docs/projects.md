@@ -11,35 +11,43 @@ software, live and in development.
 
 Foundational products in the Julian Suite — six standalone services for
 private work data, each built around on-device encryption and independent of
-the others. In development.
+the others. Julian Storage is on the App Store and Google Play; Julian Auth
+and Julian Vault are on Google Play; the rest are in development.
 
 - **Julian Notes** — encrypted note-taking built for meetings and everyday
   thinking, with instant full-text search and Markdown editing.
   [Learn more](https://thompsonsoftware.org/projects/julian-notes)
-- **Julian Storage** — encrypted cloud storage for files and objects.
+- **Julian Storage** — encrypted cloud storage for files and objects, now on
+  iOS and Android.
+  [![Download on the App Store](/img/badges/app-store.svg)](https://apps.apple.com/us/app/julian-storage/id6798050487)
+  [![Get it on Google Play](/img/badges/google-play.png)](https://play.google.com/store/apps/details?id=com.julianstorage.app)
   [Learn more](https://thompsonsoftware.org/projects/julian-storage)
 - **Julian Meetings** — encrypted, peer-to-peer video meetings designed so
   calls stay private.
   [Learn more](https://thompsonsoftware.org/projects/julian-meetings)
 - **Julian Chat** — encrypted messaging for private conversations.
-- **Julian Auth** — standalone two-factor authentication service.
+- **Julian Auth** — standalone two-factor authentication service. Now on
+  Google Play.
+  [![Get it on Google Play](/img/badges/google-play.png)](https://play.google.com/store/apps/details?id=com.julianauth.app)
   [Learn more](https://thompsonsoftware.org/projects/julian-auth)
 - **Julian Vault** — standalone password manager built on strong
-  client-side encryption.
+  client-side encryption. Now on Google Play.
+  [![Get it on Google Play](/img/badges/google-play.png)](https://play.google.com/store/apps/details?id=com.julianvault.app)
   [Learn more](https://thompsonsoftware.org/projects/julian-vault)
 
 ## Applications
 
 - **LiveFromWisco** — a moderated live feed where Wisconsinites share local
   moments. 28,000+ users across
-  [web](https://www.livefromwisco.com),
-  [iOS](https://apps.apple.com/us/app/live-from-wisco/id6762004757), and
-  [Android](https://play.google.com/store/apps/details?id=com.livefromwisco.app).
+  [web](https://www.livefromwisco.com), iOS, and Android.
+  [![Download on the App Store](/img/badges/app-store.svg)](https://apps.apple.com/us/app/live-from-wisco/id6762004757)
+  [![Get it on Google Play](/img/badges/google-play.png)](https://play.google.com/store/apps/details?id=com.livefromwisco.app)
 - **Luna** — a private cycle and period tracker. Logging, symptoms, and
-  predictions stored on-device; no account required. Live on
-  [iOS](https://apps.apple.com/us/app/luna-private-cycle-tracker/id6769168539)
+  predictions stored on-device; no account required. Live on the
+  [web](https://lunaapp.org),
+  [![Download on the App Store](/img/badges/app-store.svg)](https://apps.apple.com/us/app/luna-private-cycle-tracker/id6769168539)
   and
-  [Android](https://play.google.com/store/apps/details?id=me.tylerthompson.apps.luna).
+  [![Get it on Google Play](/img/badges/google-play.png)](https://play.google.com/store/apps/details?id=me.tylerthompson.apps.luna).
 
 ## Extensions
 
@@ -66,4 +74,5 @@ the others. In development.
 
 - **SocialFlare** (defunct) — founded and operated a scalable social
   networking platform for more than six years, covering architecture,
-  infrastructure, product evolution, and support.
+  infrastructure, product evolution, and support — supported primarily by
+  advertising.

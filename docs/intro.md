@@ -24,13 +24,21 @@ Software.
 - **Julian Suite** — six privacy-first services, each standalone:
   Julian Notes (encrypted note-taking), Julian Meetings (peer-to-peer video),
   Julian Chat (encrypted messaging), Julian Storage (cloud storage),
-  Julian Auth (two-factor auth), and Julian Vault (passwords). In
-  development.
-- **Luna** — private cycle tracker, live on iOS and Android.
+  Julian Auth (two-factor auth), and Julian Vault (passwords). Julian
+  Storage is on the
+  [![Download on the App Store](/img/badges/app-store.svg)](https://apps.apple.com/us/app/julian-storage/id6798050487)
+  and
+  [![Get it on Google Play](/img/badges/google-play.png)](https://play.google.com/store/apps/details?id=com.julianstorage.app);
+  [Julian Auth](https://play.google.com/store/apps/details?id=com.julianauth.app)
+  and
+  [Julian Vault](https://play.google.com/store/apps/details?id=com.julianvault.app)
+  are on Google Play; the rest are in development.
+- **Luna** — private cycle tracker, live on iOS and Android, with a site at
+  [lunaapp.org](https://lunaapp.org).
 - **IconForge** and **Daycare Cost Calculator** — browser extensions live in
   the Chrome Web Store.
 - **SocialFlare** — founded and operated a social networking platform for
-  more than six years.
+  more than six years, supported primarily by advertising.
 - **google-play-console-mcp** and **Veya** — open-source projects.
 
 ## Background

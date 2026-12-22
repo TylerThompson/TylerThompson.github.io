@@ -16,7 +16,11 @@ const PROJECTS = [
     status: 'live',
     runsOn: 'Web, iOS, Android',
     links: [
-      {label: 'Website', href: 'https://www.livefromwisco.com'},
+      {
+        label: 'Website',
+        href: 'https://www.livefromwisco.com',
+        icon: 'globe',
+      },
       {
         label: 'App Store',
         href: 'https://apps.apple.com/us/app/live-from-wisco/id6762004757',
@@ -29,10 +33,15 @@ const PROJECTS = [
   },
   {
     name: 'Luna',
-    href: 'https://apps.apple.com/us/app/luna-private-cycle-tracker/id6769168539',
+    href: 'https://lunaapp.org',
     status: 'live',
     runsOn: 'iOS, Android',
     links: [
+      {
+        label: 'Website',
+        href: 'https://lunaapp.org',
+        icon: 'globe',
+      },
       {
         label: 'App Store',
         href: 'https://apps.apple.com/us/app/luna-private-cycle-tracker/id6769168539',
@@ -131,7 +140,7 @@ const EXPERIENCE = [
     org: 'SocialFlare',
     role: 'Founder, 6+ years',
     detail:
-      'Founded and operated a social networking platform for more than six years, across architecture, infrastructure, product, and support.',
+      'Founded and operated a social networking platform for more than six years, across architecture, infrastructure, product, and support — supported primarily by advertising.',
   },
   {
     org: 'Grubhub',
@@ -165,16 +174,33 @@ const EXPERIENCE = [
   },
 ];
 
+const BADGES = {
+  appStore: {
+    src: '/img/badges/app-store.svg',
+    alt: 'Download on the App Store',
+    w: 120,
+    h: 40,
+  },
+  googlePlay: {
+    src: '/img/badges/google-play.png',
+    alt: 'Get it on Google Play',
+    w: 564,
+    h: 168,
+  },
+};
+
 const SUITE_APPS = [
   {
     name: 'Julian Notes',
     href: `${STUDIO}/projects/julian-notes`,
     desc: 'Encrypted note-taking, built for meetings and everyday thinking.',
+    logo: '/img/apps/julian-notes.png',
   },
   {
     name: 'Julian Meetings',
     href: `${STUDIO}/projects/julian-meetings`,
     desc: 'Encrypted, peer-to-peer video meetings.',
+    logo: '/img/apps/julian-meetings.png',
   },
   {
     name: 'Julian Chat',
@@ -185,16 +211,44 @@ const SUITE_APPS = [
     name: 'Julian Storage',
     href: `${STUDIO}/projects/julian-storage`,
     desc: 'Encrypted cloud storage.',
+    logo: '/img/apps/julian-storage.png',
+    website: 'https://julianstorage.com',
+    stores: [
+      {
+        badge: 'appStore',
+        href: 'https://apps.apple.com/us/app/julian-storage/id6798050487',
+      },
+      {
+        badge: 'googlePlay',
+        href: 'https://play.google.com/store/apps/details?id=com.julianstorage.app',
+      },
+    ],
   },
   {
     name: 'Julian Auth',
     href: `${STUDIO}/projects/julian-auth`,
     desc: 'A standalone two-factor authentication service.',
+    logo: '/img/apps/julian-auth.png',
+    website: 'https://julianauth.com',
+    stores: [
+      {
+        badge: 'googlePlay',
+        href: 'https://play.google.com/store/apps/details?id=com.julianauth.app',
+      },
+    ],
   },
   {
     name: 'Julian Vault',
     href: `${STUDIO}/projects/julian-vault`,
     desc: 'A standalone password manager with strong client-side encryption.',
+    logo: '/img/apps/julian-vault.png',
+    website: 'https://julianvault.com',
+    stores: [
+      {
+        badge: 'googlePlay',
+        href: 'https://play.google.com/store/apps/details?id=com.julianvault.app',
+      },
+    ],
   },
 ];
 
@@ -283,16 +337,76 @@ function ArrowIcon({dir = 'ext', className}) {
   );
 }
 
-function ExtLink({href, children, className}) {
+function GlobeIcon({className}) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M2 12h20" />
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    </svg>
+  );
+}
+
+function ExtLink({href, children, className, label, arrow = true}) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={className}>
+      className={className}
+      aria-label={label}>
       {children}
-      <ArrowIcon className={styles.linkArrow} />
+      {arrow ? <ArrowIcon className={styles.linkArrow} /> : null}
     </a>
+  );
+}
+
+function ChatIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={styles.suiteAppIconGlyph}>
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  );
+}
+
+function StoreBadges({stores}) {
+  return (
+    <span className={styles.storeBadges}>
+      {stores.map(({badge, href}) => {
+        const b = BADGES[badge];
+        return (
+          <a
+            key={badge}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer">
+            <img
+              className={styles.storeBadge}
+              src={b.src}
+              alt={b.alt}
+              width={b.w}
+              height={b.h}
+            />
+          </a>
+        );
+      })}
+    </span>
   );
 }
 
@@ -389,7 +503,10 @@ export function Hero() {
               {PROJECTS.map((p) => (
                 <tr key={p.name}>
                   <td>
-                    <ExtLink href={p.href} className={styles.indexName}>
+                    <ExtLink
+                      href={p.href}
+                      className={styles.indexName}
+                      arrow={false}>
                       {p.name}
                     </ExtLink>
                   </td>
@@ -399,8 +516,16 @@ export function Hero() {
                   <td className={styles.indexRuns}>{p.runsOn}</td>
                   <td className={styles.indexLinks}>
                     {p.links.map((l) => (
-                      <ExtLink key={l.label} href={l.href} className={styles.indexLink}>
-                        {l.label}
+                      <ExtLink
+                        key={l.label}
+                        href={l.href}
+                        className={styles.indexLink}
+                        label={l.icon ? l.label : undefined}>
+                        {l.icon === 'globe' ? (
+                          <GlobeIcon className={styles.indexIcon} />
+                        ) : (
+                          l.label
+                        )}
                       </ExtLink>
                     ))}
                   </td>
@@ -465,9 +590,37 @@ export function Work() {
           <div className={styles.suiteApps}>
             {SUITE_APPS.map((app) => (
               <div key={app.name} className={styles.suiteAppRow}>
-                <ExtLink href={app.href} className={styles.suiteAppName}>
-                  {app.name}
-                </ExtLink>
+                <div className={styles.suiteAppMain}>
+                  <ExtLink
+                    href={app.href}
+                    className={styles.suiteAppName}
+                    arrow={false}>
+                    <span className={styles.suiteAppIconWrap} aria-hidden="true">
+                      {app.logo ? (
+                        <img src={app.logo} alt="" width="22" height="22" />
+                      ) : (
+                        <ChatIcon />
+                      )}
+                    </span>
+                    {app.name}
+                  </ExtLink>
+                  {app.website || app.stores ? (
+                    <span className={styles.suiteAppLinks}>
+                      {app.website ? (
+                        <a
+                          href={app.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.storeWebLink}
+                          aria-label={`${app.name} website`}
+                          title="Website">
+                          <GlobeIcon className={styles.storeWebIcon} />
+                        </a>
+                      ) : null}
+                      {app.stores ? <StoreBadges stores={app.stores} /> : null}
+                    </span>
+                  ) : null}
+                </div>
                 <span className={styles.suiteAppDesc}>{app.desc}</span>
               </div>
             ))}
@@ -487,30 +640,49 @@ export function Work() {
           <article className={styles.workItem}>
             <div className={styles.workHead}>
               <h3 className={styles.workTitle}>
+                <span className={styles.workIconWrap} aria-hidden="true">
+                  <img
+                    src="/img/apps/livefromwisco.png"
+                    alt=""
+                    width="30"
+                    height="30"
+                  />
+                </span>
                 LiveFromWisco <StatusTag status="live" />
               </h3>
+              <div className={clsx(styles.workLinks, styles.workLinksTight)}>
+                <a
+                  href="https://www.livefromwisco.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={clsx(
+                    styles.btn,
+                    styles.btnGhost,
+                    styles.btnSm,
+                    styles.btnIcon,
+                  )}
+                  aria-label="Website"
+                  title="Website">
+                  <GlobeIcon className={styles.btnIconGlyph} />
+                </a>
+                <StoreBadges
+                  stores={[
+                    {
+                      badge: 'appStore',
+                      href: 'https://apps.apple.com/us/app/live-from-wisco/id6762004757',
+                    },
+                    {
+                      badge: 'googlePlay',
+                      href: 'https://play.google.com/store/apps/details?id=com.livefromwisco.app',
+                    },
+                  ]}
+                />
+              </div>
               <p className={styles.workBlurb}>
                 A moderated live feed where Wisconsinites share wild local
                 moments. Grew to 28,000+ users across web, iOS, and Android,
                 supporting local events, media, and small businesses.
               </p>
-            </div>
-            <div className={styles.workLinks}>
-              <ExtLink
-                href="https://www.livefromwisco.com"
-                className={clsx(styles.btn, styles.btnGhost, styles.btnSm)}>
-                Website
-              </ExtLink>
-              <ExtLink
-                href="https://apps.apple.com/us/app/live-from-wisco/id6762004757"
-                className={clsx(styles.btn, styles.btnGhost, styles.btnSm)}>
-                App Store
-              </ExtLink>
-              <ExtLink
-                href="https://play.google.com/store/apps/details?id=com.livefromwisco.app"
-                className={clsx(styles.btn, styles.btnGhost, styles.btnSm)}>
-                Google Play
-              </ExtLink>
             </div>
           </article>
         </Reveal>
@@ -519,24 +691,48 @@ export function Work() {
           <article className={styles.workItem}>
             <div className={styles.workHead}>
               <h3 className={styles.workTitle}>
+                <span className={styles.workIconWrap} aria-hidden="true">
+                  <img
+                    src="/img/apps/luna.png"
+                    alt=""
+                    width="30"
+                    height="30"
+                  />
+                </span>
                 Luna <StatusTag status="live" />
               </h3>
+              <div className={clsx(styles.workLinks, styles.workLinksTight)}>
+                <a
+                  href="https://lunaapp.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={clsx(
+                    styles.btn,
+                    styles.btnGhost,
+                    styles.btnSm,
+                    styles.btnIcon,
+                  )}
+                  aria-label="Website"
+                  title="Website">
+                  <GlobeIcon className={styles.btnIconGlyph} />
+                </a>
+                <StoreBadges
+                  stores={[
+                    {
+                      badge: 'appStore',
+                      href: 'https://apps.apple.com/us/app/luna-private-cycle-tracker/id6769168539',
+                    },
+                    {
+                      badge: 'googlePlay',
+                      href: 'https://play.google.com/store/apps/details?id=me.tylerthompson.apps.luna',
+                    },
+                  ]}
+                />
+              </div>
               <p className={styles.workBlurb}>
                 A private cycle and period tracker. Logging, symptoms, and
                 predictions stored on your device, with no account required.
               </p>
-            </div>
-            <div className={styles.workLinks}>
-              <ExtLink
-                href="https://apps.apple.com/us/app/luna-private-cycle-tracker/id6769168539"
-                className={clsx(styles.btn, styles.btnGhost, styles.btnSm)}>
-                App Store
-              </ExtLink>
-              <ExtLink
-                href="https://play.google.com/store/apps/details?id=me.tylerthompson.apps.luna"
-                className={clsx(styles.btn, styles.btnGhost, styles.btnSm)}>
-                Google Play
-              </ExtLink>
             </div>
           </article>
         </Reveal>
