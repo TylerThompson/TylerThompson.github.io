@@ -267,7 +267,14 @@
 .indexIcon {
   width: 0.9em;
   height: 0.9em;
-  vertical-align: -0.14em;
+  vertical-align: middle;
+}
+
+.indexBadge {
+  display: inline;
+  height: 22px;
+  width: auto;
+  vertical-align: middle;
 }
 
 /* ---------- Status tag ---------- */

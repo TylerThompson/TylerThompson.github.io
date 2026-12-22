@@ -29,9 +29,10 @@ Software.
   [![Download on the App Store](/img/badges/app-store.svg)](https://apps.apple.com/us/app/julian-storage/id6798050487)
   and
   [![Get it on Google Play](/img/badges/google-play.png)](https://play.google.com/store/apps/details?id=com.julianstorage.app);
-  [Julian Auth](https://play.google.com/store/apps/details?id=com.julianauth.app)
-  and
-  [Julian Vault](https://play.google.com/store/apps/details?id=com.julianvault.app)
+  Julian Auth
+  [![Get it on Google Play](/img/badges/google-play.png)](https://play.google.com/store/apps/details?id=com.julianauth.app)
+  and Julian Vault
+  [![Get it on Google Play](/img/badges/google-play.png)](https://play.google.com/store/apps/details?id=com.julianvault.app)
   are on Google Play; the rest are in development.
 - **Luna** — private cycle tracker, live on iOS and Android, with a site at
   [lunaapp.org](https://lunaapp.org).

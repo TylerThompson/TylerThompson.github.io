@@ -24,10 +24,12 @@ const PROJECTS = [
       {
         label: 'App Store',
         href: 'https://apps.apple.com/us/app/live-from-wisco/id6762004757',
+        badge: 'appStore',
       },
       {
         label: 'Google Play',
         href: 'https://play.google.com/store/apps/details?id=com.livefromwisco.app',
+        badge: 'googlePlay',
       },
     ],
   },
@@ -45,10 +47,12 @@ const PROJECTS = [
       {
         label: 'App Store',
         href: 'https://apps.apple.com/us/app/luna-private-cycle-tracker/id6769168539',
+        badge: 'appStore',
       },
       {
         label: 'Google Play',
         href: 'https://play.google.com/store/apps/details?id=me.tylerthompson.apps.luna',
+        badge: 'googlePlay',
       },
     ],
   },
@@ -520,8 +524,17 @@ export function Hero() {
                         key={l.label}
                         href={l.href}
                         className={styles.indexLink}
-                        label={l.icon ? l.label : undefined}>
-                        {l.icon === 'globe' ? (
+                        label={l.icon || l.badge ? l.label : undefined}
+                        arrow={!(l.icon || l.badge)}>
+                        {l.badge ? (
+                          <img
+                            className={styles.indexBadge}
+                            src={BADGES[l.badge].src}
+                            alt={BADGES[l.badge].alt}
+                            width={BADGES[l.badge].w}
+                            height={BADGES[l.badge].h}
+                          />
+                        ) : l.icon === 'globe' ? (
                           <GlobeIcon className={styles.indexIcon} />
                         ) : (
                           l.label
