@@ -172,9 +172,9 @@ const EXPERIENCE = [
   },
   {
     org: 'Open source',
-    role: 'google-play-console-mcp · Veya',
+    role: 'Developer tools · design systems · upstream contributions',
     detail:
-      'An MCP server that puts Play Console reporting inside AI tooling, and an open-source IPTV player built for clean UX and broad format support.',
+      'Open-source projects include google-play-console-mcp, Dovetail, Stacker, WebWrangler, Codesmith, and Veya, alongside a merged SVG fix in apexcharts.js and test-coverage work proposed for LibreTranslate.',
   },
 ];
 
@@ -280,6 +280,59 @@ const INVOKE_SNIPPET = [
 
 const INVOKE_SOURCE =
   'https://github.com/tylerthompson/google-play-console-mcp/blob/main/src/api/android-publisher-invoke.ts';
+
+const OSS_GROUPS = [
+  {
+    label: 'Projects',
+    entries: [
+      {
+        name: 'google-play-console-mcp',
+        href: 'https://github.com/tylerthompson/google-play-console-mcp',
+        desc: 'MCP server for querying Play Console analytics and reporting from AI tooling.',
+      },
+      {
+        name: 'Dovetail',
+        href: 'https://github.com/Thompson-Software/DoveTail',
+        desc: 'Design tokens, React components, blocks, templates, and agent skills for consistent interfaces.',
+      },
+      {
+        name: 'Stacker',
+        href: 'https://github.com/TylerThompson/Stacker',
+        desc: 'Cleans Node.js stack traces by removing internals and shortening file paths.',
+      },
+      {
+        name: 'WebWrangler',
+        href: 'https://github.com/Thompson-Software/WebWrangler',
+        desc: 'Node library and CLI for scraping websites with Puppeteer.',
+      },
+      {
+        name: 'Codesmith',
+        href: 'https://github.com/Thompson-Software/Codesmith',
+        desc: 'Runs single-file Node scripts with dependencies declared in script comments.',
+      },
+      {
+        name: 'Veya',
+        href: 'https://github.com/tylerthompson',
+        desc: 'IPTV media player focused on clean UX and broad format support.',
+      },
+    ],
+  },
+  {
+    label: 'Upstream contributions',
+    entries: [
+      {
+        name: 'apexcharts.js',
+        href: 'https://github.com/apexcharts/apexcharts.js/pull/4319',
+        desc: 'Merged fix using createElementNS instead of createElement for SVG elements.',
+      },
+      {
+        name: 'LibreTranslate',
+        href: 'https://github.com/LibreTranslate/LibreTranslate/pull/1015',
+        desc: 'Test coverage expansion and backend bug fixes proposed upstream.',
+      },
+    ],
+  },
+];
 
 function Reveal({children, className, delay = 0}) {
   const ref = useRef(null);
@@ -787,15 +840,31 @@ export function Work() {
               Open source <StatusTag status="live" />
             </h3>
             <p className={styles.workBlurb}>
-              google-play-console-mcp puts Play Console reporting inside AI
-              tooling. Every API path is validated against an allowlist before
-              it reaches Google — the same discipline the Julian Suite is built on.
+              Open-source utilities, design infrastructure, and upstream
+              contributions, with the code and pull requests linked directly.
             </p>
+          </div>
+          <div className={styles.ossGroups}>
+            {OSS_GROUPS.map((group) => (
+              <div key={group.label} className={styles.ossGroup}>
+                <div className={styles.ossGroupLabel}>{group.label}</div>
+                <div className={styles.ossList}>
+                  {group.entries.map((project) => (
+                    <div key={project.name} className={styles.ossRow}>
+                      <ExtLink href={project.href} className={styles.ossName}>
+                        {project.name}
+                      </ExtLink>
+                      <span className={styles.ossDesc}>{project.desc}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
           <div className={styles.codeCard}>
             <div className={styles.codeHead}>
               <span className={styles.codeFile}>
-                src/api/android-publisher-invoke.ts
+                google-play-console-mcp / src/api/android-publisher-invoke.ts
               </span>
               <ExtLink href={INVOKE_SOURCE} className={styles.codeLink}>
                 View source
@@ -807,14 +876,19 @@ export function Work() {
           </div>
           <div className={styles.workLinks}>
             <ExtLink
-              href="https://github.com/tylerthompson/google-play-console-mcp"
+              href="https://thompson-software.github.io/DoveTail/"
               className={clsx(styles.btn, styles.btnGhost, styles.btnSm)}>
-              google-play-console-mcp
+              Dovetail docs
             </ExtLink>
             <ExtLink
               href="https://github.com/tylerthompson"
               className={clsx(styles.btn, styles.btnGhost, styles.btnSm)}>
-              More on GitHub
+              TylerThompson on GitHub
+            </ExtLink>
+            <ExtLink
+              href="https://github.com/Thompson-Software"
+              className={clsx(styles.btn, styles.btnGhost, styles.btnSm)}>
+              Thompson Software on GitHub
             </ExtLink>
           </div>
         </article>

@@ -792,6 +792,58 @@
   font-family: inherit;
 }
 
+/* ---------- Open source list ---------- */
+
+.ossGroups {
+  display: grid;
+  gap: 1.4rem;
+  max-width: 900px;
+  margin: 1.5rem 0 1.4rem;
+}
+
+.ossGroupLabel {
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tt-ink-2);
+  margin-bottom: 0.55rem;
+}
+
+.ossList {
+  border-top: 1px solid var(--tt-line);
+}
+
+.ossRow {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.62fr) minmax(0, 1.9fr);
+  gap: 1.25rem;
+  align-items: baseline;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--tt-line);
+}
+
+.ossName {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 640;
+  color: var(--tt-ink);
+  text-decoration: none;
+}
+
+.ossName:hover {
+  color: var(--tt-accent);
+  text-decoration: none;
+}
+
+.ossDesc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--tt-ink-2);
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 860px) {
@@ -814,7 +866,8 @@
     grid-template-columns: 1fr;
   }
 
-  .suiteAppRow {
+  .suiteAppRow,
+  .ossRow {
     grid-template-columns: 1fr;
     gap: 0.2rem;
   }

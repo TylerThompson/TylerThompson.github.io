@@ -66,9 +66,34 @@ and Julian Vault are on Google Play; the rest are in development.
 - **google-play-console-mcp** — MCP server for querying Play Console
   analytics and reporting from AI tooling.
   [GitHub](https://github.com/tylerthompson/google-play-console-mcp)
+- **Dovetail** — MIT-licensed design system for consistent interfaces:
+  design tokens, React components, blocks, templates, and agent skills.
+  [GitHub](https://github.com/Thompson-Software/DoveTail) ·
+  [Docs](https://thompson-software.github.io/DoveTail/)
+- **Stacker** — cleans Node.js stack traces by removing internals and
+  shortening file paths.
+  [GitHub](https://github.com/TylerThompson/Stacker)
+- **WebWrangler** — Node library and CLI for scraping websites with
+  Puppeteer.
+  [GitHub](https://github.com/Thompson-Software/WebWrangler)
+- **Codesmith** — runs single-file Node scripts with dependencies declared
+  in script comments.
+  [GitHub](https://github.com/Thompson-Software/Codesmith) ·
+  [Docs](https://thompson-software.github.io/Codesmith/)
 - **Veya** — open-source IPTV media player focused on clean UX and broad
   format support.
   [GitHub](https://github.com/tylerthompson)
+
+### Open-source contributions
+
+- **apexcharts.js** — merged upstream fix using `createElementNS` instead of
+  `createElement` for SVG elements.
+  [Pull request](https://github.com/apexcharts/apexcharts.js/pull/4319) ·
+  [Fork](https://github.com/TylerThompson/apexcharts.js)
+- **LibreTranslate** — proposed test coverage expansion and backend bug
+  fixes uncovered while writing the tests.
+  [Pull request](https://github.com/LibreTranslate/LibreTranslate/pull/1015) ·
+  [Fork](https://github.com/TylerThompson/LibreTranslate)
 
 ## Earlier work
 
