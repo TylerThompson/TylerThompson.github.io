@@ -172,9 +172,9 @@ const EXPERIENCE = [
   },
   {
     org: 'Open source',
-    role: 'google-play-console-mcp · Veya',
+    role: 'google-play-console-mcp · Dovetail · Veya',
     detail:
-      'An MCP server that puts Play Console reporting inside AI tooling, and an open-source IPTV player built for clean UX and broad format support.',
+      'An MCP server that puts Play Console reporting inside AI tooling, an open-source design system for consistent interfaces, and an IPTV player built for clean UX and broad format support.',
   },
 ];
 
@@ -788,8 +788,10 @@ export function Work() {
             </h3>
             <p className={styles.workBlurb}>
               google-play-console-mcp puts Play Console reporting inside AI
-              tooling. Every API path is validated against an allowlist before
-              it reaches Google — the same discipline the Julian Suite is built on.
+              tooling, with API paths validated against an allowlist before
+              they reach Google. Dovetail is an open-source design system for
+              consistent interfaces — tokens, React components, blocks,
+              templates, and agent skills cut to fit the same grid.
             </p>
           </div>
           <div className={styles.codeCard}>
@@ -810,6 +812,16 @@ export function Work() {
               href="https://github.com/tylerthompson/google-play-console-mcp"
               className={clsx(styles.btn, styles.btnGhost, styles.btnSm)}>
               google-play-console-mcp
+            </ExtLink>
+            <ExtLink
+              href="https://github.com/Thompson-Software/DoveTail"
+              className={clsx(styles.btn, styles.btnGhost, styles.btnSm)}>
+              Dovetail
+            </ExtLink>
+            <ExtLink
+              href="https://thompson-software.github.io/DoveTail/"
+              className={clsx(styles.btn, styles.btnGhost, styles.btnSm)}>
+              Dovetail docs
             </ExtLink>
             <ExtLink
               href="https://github.com/tylerthompson"

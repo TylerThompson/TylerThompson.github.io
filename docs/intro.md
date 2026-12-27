@@ -40,7 +40,8 @@ Software.
   the Chrome Web Store.
 - **SocialFlare** — founded and operated a social networking platform for
   more than six years, supported primarily by advertising.
-- **google-play-console-mcp** and **Veya** — open-source projects.
+- **google-play-console-mcp**, **Dovetail**, and **Veya** — open-source
+  projects.
 
 ## Background
 

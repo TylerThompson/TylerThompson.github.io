@@ -66,6 +66,10 @@ and Julian Vault are on Google Play; the rest are in development.
 - **google-play-console-mcp** — MCP server for querying Play Console
   analytics and reporting from AI tooling.
   [GitHub](https://github.com/tylerthompson/google-play-console-mcp)
+- **Dovetail** — MIT-licensed design system for consistent interfaces:
+  design tokens, React components, blocks, templates, and agent skills.
+  [GitHub](https://github.com/Thompson-Software/DoveTail) ·
+  [Docs](https://thompson-software.github.io/DoveTail/)
 - **Veya** — open-source IPTV media player focused on clean UX and broad
   format support.
   [GitHub](https://github.com/tylerthompson)
